@@ -1,0 +1,299 @@
+/* 부모님과 함께하는 제주 2박 3일 — 모바일 우선 스타일 */
+
+:root {
+  --color-text: #1f2933;
+  --color-muted: #3e4c59;
+  --color-bg: #f5f7fa;
+  --color-card: #ffffff;
+  --color-border: #cbd2d9;
+  --color-primary: #0b5c6b;
+  --color-primary-text: #ffffff;
+  --color-morning-bg: #fff1c2;
+  --color-lunch-bg: #d4f0dc;
+  --color-dinner-bg: #e2dcf7;
+  --color-long-move-bg: #ffe3d6;
+  --color-long-move-text: #7a2600;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --radius: 0.75rem;
+  --nav-height: 4.5rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 112.5%; /* 기본 18px, 사용자 글씨 크기 설정을 따름 */
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--color-text);
+  background: var(--color-bg);
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.4;
+  margin: 0;
+}
+
+p,
+ul,
+dl {
+  margin: 0;
+}
+
+/* 헤더 */
+.site-header {
+  padding: var(--space-3) var(--space-2);
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.site-header h1 {
+  font-size: 1.6rem;
+}
+
+.overview {
+  margin-top: var(--space-1);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.overview-detail {
+  margin-top: var(--space-1);
+}
+
+/* 날짜 탭 */
+.day-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-card);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-1) var(--space-2);
+}
+
+.day-nav ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: var(--space-1);
+}
+
+.day-nav li {
+  flex: 1 1 0;
+}
+
+.day-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem; /* 44px 이상 (18px 기준 49.5px) */
+  min-width: 2.75rem;
+  padding: var(--space-1);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius);
+  color: var(--color-primary);
+  background: var(--color-card);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.day-tab:hover {
+  background: #e6f2f4;
+}
+
+.day-tab[aria-current="true"],
+.day-tab.is-current {
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+a:focus-visible {
+  outline: 3px solid #b44d00;
+  outline-offset: 2px;
+}
+
+/* 카드 영역 */
+.days {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-2);
+}
+
+.day-card {
+  min-width: 0;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-2);
+  scroll-margin-top: calc(var(--nav-height) + var(--space-1));
+}
+
+.day-card h2 {
+  font-size: 1.45rem;
+  color: var(--color-primary);
+}
+
+.day-summary {
+  list-style: none;
+  padding: var(--space-1) 0 var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.summary-key {
+  display: inline-block;
+  margin-right: 0.25rem;
+  font-weight: 700;
+}
+
+.summary-key::after {
+  content: ":";
+}
+
+.long-move {
+  display: inline-block;
+  margin: 0.25rem 0;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.4rem;
+  background: var(--color-long-move-bg);
+  color: var(--color-long-move-text);
+}
+
+/* 시간대 블록 */
+.slot {
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.slot:last-of-type {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.slot h3 {
+  font-size: 1.25rem;
+}
+
+.slot-label {
+  display: inline-block;
+  margin-right: 0.25rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 0.4rem;
+  font-size: 1.2rem;
+  color: var(--color-text);
+}
+
+.slot-morning .slot-label {
+  background: var(--color-morning-bg);
+}
+
+.slot-lunch .slot-label {
+  background: var(--color-lunch-bg);
+}
+
+.slot-dinner .slot-label {
+  background: var(--color-dinner-bg);
+}
+
+.place {
+  font-size: 1.25rem;
+}
+
+.slot-time {
+  margin: 0.25rem 0 var(--space-1);
+  font-weight: 700;
+  color: var(--color-muted);
+}
+
+.slot-info {
+  margin-top: var(--space-1);
+  font-size: 0.95rem; /* 약 17px, 보조 텍스트도 16px 이상 */
+  color: var(--color-muted);
+}
+
+.slot-info div {
+  margin-top: 0.25rem;
+}
+
+.slot-info dt {
+  display: inline;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.slot-info dt::after {
+  content: ": ";
+}
+
+.slot-info dd {
+  display: inline;
+  margin: 0;
+}
+
+/* 하단 공통 안내 */
+.site-footer {
+  margin: 0 var(--space-2) var(--space-3);
+  padding: var(--space-2);
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.site-footer h2 {
+  font-size: 1.3rem;
+}
+
+.site-footer ul {
+  margin-top: var(--space-1);
+  padding-left: 1.25rem;
+}
+
+/* 넓은 화면: 카드 3장 나란히, 최대 폭 제한 후 가운데 정렬 */
+@media (min-width: 900px) {
+  .day-nav ul,
+  .days,
+  .site-footer {
+    max-width: 80rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .site-header {
+    padding-left: max(var(--space-2), calc((100% - 80rem) / 2 + var(--space-2)));
+    padding-right: max(var(--space-2), calc((100% - 80rem) / 2 + var(--space-2)));
+  }
+
+  .day-nav ul {
+    max-width: 30rem;
+  }
+
+  .days {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .site-footer {
+    margin-bottom: var(--space-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
